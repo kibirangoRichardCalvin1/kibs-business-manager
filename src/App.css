@@ -1022,3 +1022,32 @@ button:disabled {
     background: #ffffff;
   }
 }
+.sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 10px 25px;
+}
+
+.sidebar-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+.sidebar-brand h2 {
+  margin: 0;
+}
+
+.sidebar-brand .brand-subtitle {
+  margin: 4px 0;
+}
+
+.sidebar-brand small {
+  color: #f5a623;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
