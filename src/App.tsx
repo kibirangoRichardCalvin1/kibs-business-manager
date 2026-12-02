@@ -852,8 +852,16 @@ function App() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <h2>KIBS</h2>
-        <p className="brand-subtitle">Business Manager</p>
+       <div className="sidebar-brand">
+  <img
+    src="/kibs-business-manager.png"
+    alt="Kibs Business Manager"
+    className="sidebar-logo"
+  />
+  <h2>KIBS</h2>
+  <p className="brand-subtitle">Business Manager</p>
+  <small>Manage • Grow • Succeed</small>
+</div>
 
         <nav>
           {menuItems.map((item) => (
