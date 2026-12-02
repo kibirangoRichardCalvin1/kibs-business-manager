@@ -49,7 +49,9 @@ function Auth({ onLogin }: AuthProps) {
         onLogin()
       }
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Something went wrong.')
+      setMessage(
+        error instanceof Error ? error.message : 'Something went wrong.'
+      )
     } finally {
       setLoading(false)
     }
@@ -59,7 +61,18 @@ function Auth({ onLogin }: AuthProps) {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-brand">
-          <div className="auth-logo">K</div>
+          <img
+            src="/kibs-business-manager.png"
+            alt="Kibs Business Manager Logo"
+            style={{
+              width: '110px',
+              height: '110px',
+              objectFit: 'contain',
+              borderRadius: '18px',
+              marginBottom: '12px',
+            }}
+          />
+
           <h1>Kibs Business Manager</h1>
           <p>Manage your business with confidence.</p>
         </div>
