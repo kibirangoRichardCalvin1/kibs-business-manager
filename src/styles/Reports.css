@@ -1,0 +1,439 @@
+
+/* KIBS BUSINESS MANAGER - REPORTS DESIGN */
+
+:root {
+  --report-maroon: #700020;
+  --report-maroon-dark: #500015;
+  --report-sky: #38bdf8;
+  --report-orange: #f97316;
+  --report-orange-light: #fff0e5;
+  --report-bg: #f4f7fb;
+  --report-border: #e2e8f0;
+  --report-text: #334155;
+}
+
+/* REPORT PAGE */
+.inventory-page:has(.report-header-actions) {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 5px 35px;
+  color: var(--report-text);
+}
+
+/* HEADER */
+.inventory-page:has(.report-header-actions) .inventory-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 25px;
+  padding: 22px;
+  background: white;
+  border-left: 6px solid var(--report-orange);
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.inventory-page:has(.report-header-actions) .inventory-heading h2 {
+  color: var(--report-maroon);
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-heading p {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.report-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.report-header-actions button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--report-maroon);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.report-header-actions button:nth-child(2) {
+  background: var(--report-orange);
+}
+
+.report-header-actions button:nth-child(3) {
+  background: var(--report-sky);
+  color: #082f49;
+}
+
+.report-header-actions button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.report-header-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* PANELS */
+.inventory-page:has(.report-header-actions) .inventory-panel {
+  background: white;
+  border: 1px solid var(--report-border);
+  border-top: 4px solid var(--report-orange);
+  border-radius: 13px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 13px rgba(15, 23, 42, 0.04);
+}
+
+.inventory-page:has(.report-header-actions) .inventory-panel h3 {
+  color: var(--report-maroon);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+/* REPORT PERIOD */
+.report-period-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.report-period-buttons button {
+  padding: 10px 17px;
+  border: 1px solid var(--report-border);
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.report-period-buttons button:hover {
+  border-color: var(--report-orange);
+  color: var(--report-orange);
+}
+
+.report-period-buttons button.selected {
+  background: var(--report-orange) !important;
+  border-color: var(--report-orange) !important;
+  color: white !important;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--report-maroon);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid var(--report-border);
+  border-radius: 8px;
+  background: white;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-actions {
+  margin-top: 15px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-actions button {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 8px;
+  background: var(--report-maroon);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.report-error {
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* FINANCIAL SUMMARY CARDS */
+.inventory-page:has(.report-header-actions) .inventory-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-summary-card {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--report-border);
+  border-top: 4px solid var(--report-orange);
+  border-radius: 12px;
+  padding: 19px;
+  min-width: 0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.inventory-page:has(.report-header-actions) .inventory-summary-card:nth-child(4n + 2) {
+  border-top-color: var(--report-maroon);
+}
+
+.inventory-page:has(.report-header-actions) .inventory-summary-card:nth-child(4n + 3) {
+  border-top-color: var(--report-sky);
+}
+
+.inventory-page:has(.report-header-actions) .inventory-summary-card:nth-child(4n + 4) {
+  border-top-color: #16a34a;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-summary-card span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-summary-card strong {
+  display: block;
+  color: var(--report-maroon);
+  font-size: 19px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* TABLES */
+.inventory-page:has(.report-header-actions) .inventory-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--report-border);
+  border-radius: 9px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-table {
+  width: 100%;
+  min-width: 450px;
+  border-collapse: collapse;
+  background: white;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-table th {
+  padding: 13px;
+  background: var(--report-maroon);
+  color: white;
+  text-align: left;
+  font-size: 13px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-table td {
+  padding: 13px;
+  border-bottom: 1px solid var(--report-border);
+  font-size: 13px;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.inventory-page:has(.report-header-actions) .inventory-table tbody tr:hover {
+  background: #fff7ed;
+}
+
+.inventory-page:has(.report-header-actions) .report-total-row {
+  background: var(--report-orange-light) !important;
+  color: var(--report-maroon);
+  font-weight: 800;
+}
+
+.inventory-page:has(.report-header-actions) .report-profit-row {
+  background: #ecfdf5 !important;
+  color: #166534;
+  font-weight: 800;
+}
+
+/* PROFIT MARGINS */
+.report-margin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.report-margin-grid > div {
+  padding: 18px;
+  background: var(--report-orange-light);
+  border-left: 4px solid var(--report-orange);
+  border-radius: 9px;
+}
+
+.report-margin-grid span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.report-margin-grid strong {
+  color: var(--report-maroon);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+/* DESCRIPTIONS */
+.report-description {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 17px;
+}
+
+/* EXPENSE ANALYSIS */
+.report-expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.report-expense-item {
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--report-border);
+  border-radius: 9px;
+}
+
+.report-expense-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.report-expense-heading strong {
+  color: var(--report-maroon);
+  font-size: 14px;
+}
+
+.report-expense-heading span {
+  color: var(--report-orange);
+  font-weight: 800;
+}
+
+.report-expense-track {
+  width: 100%;
+  height: 11px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+
+.report-expense-bar {
+  height: 100%;
+  min-width: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--report-orange),
+    #fb923c
+  );
+  border-radius: 20px;
+}
+
+.report-expense-item small {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+}
+
+/* ERROR AND LOADING */
+.inventory-page:has(.report-header-actions) .inventory-message.error {
+  padding: 13px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  margin-bottom: 18px;
+}
+
+.inventory-loading {
+  padding: 35px;
+  text-align: center;
+  color: var(--report-maroon);
+  font-weight: 700;
+}
+
+/* PRINT */
+@media print {
+  .sidebar,
+  .topbar,
+  .report-header-actions,
+  .report-period-buttons,
+  .inventory-actions {
+    display: none !important;
+  }
+
+  .inventory-page:has(.report-header-actions) {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .inventory-page:has(.report-header-actions) .inventory-panel,
+  .inventory-page:has(.report-header-actions) .inventory-summary-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .inventory-page:has(.report-header-actions) .inventory-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .inventory-page:has(.report-header-actions) .inventory-heading {
+    align-items: stretch;
+  }
+
+  .report-header-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-page:has(.report-header-actions) .inventory-form,
+  .report-margin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-page:has(.report-header-actions) .inventory-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-page:has(.report-header-actions) .inventory-panel {
+    padding: 15px;
+  }
+}

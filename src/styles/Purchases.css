@@ -1,0 +1,380 @@
+
+/* ==========================================
+   KIBS BUSINESS MANAGER
+   PURCHASES MODULE DESIGN
+========================================== */
+
+.purchases-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 4px 30px;
+  box-sizing: border-box;
+  color: #334155;
+}
+
+/* PAGE HEADER */
+
+.purchases-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.purchases-heading h2 {
+  margin: 0 0 7px;
+  color: #700020;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.purchases-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.purchase-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* NOTIFICATIONS */
+
+.purchase-message {
+  padding: 14px 17px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.purchase-message.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+}
+
+.purchase-message.success {
+  background: #dcfce7;
+  color: #166534;
+  border-left: 4px solid #16a34a;
+}
+
+/* MAIN PANELS */
+
+.purchase-panel {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045);
+}
+
+/* PANEL HEADINGS */
+
+.purchase-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 23px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.purchase-section-heading h3 {
+  margin: 0;
+  color: #700020;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.purchase-section-heading span {
+  background: #fff1e8;
+  color: #ea580c;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* PURCHASE DETAILS */
+
+.purchase-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.purchase-notes-field {
+  grid-column: span 2;
+}
+
+/* PRODUCT ENTRY */
+
+.purchase-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+
+/* FORM LABELS */
+
+.purchase-details-grid label,
+.purchase-product-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* INPUTS */
+
+.purchases-page input,
+.purchases-page select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.purchases-page input:focus,
+.purchases-page select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.purchases-page input::placeholder {
+  color: #94a3b8;
+}
+
+/* ADD PRODUCT BUTTON */
+
+.purchase-add-button {
+  width: 100%;
+  min-height: 44px;
+  align-self: end;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 9px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.purchase-add-button:hover {
+  background: #0369a1;
+  transform: translateY(-1px);
+}
+
+/* TABLES */
+
+.purchase-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+}
+
+.purchase-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.purchase-table thead {
+  background: #700020;
+}
+
+.purchase-table th {
+  padding: 15px 13px;
+  color: #ffffff;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.purchase-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.purchase-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.purchase-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.purchase-table td small {
+  color: #0284c7;
+  font-weight: 700;
+}
+
+/* EMPTY TABLE MESSAGE */
+
+.purchase-empty {
+  padding: 25px !important;
+  text-align: center;
+  color: #94a3b8 !important;
+  font-size: 13px !important;
+}
+
+/* REMOVE BUTTON */
+
+.purchase-remove-button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 7px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.purchase-remove-button:hover {
+  background: #fecaca;
+}
+
+/* TOTAL PURCHASE COST */
+
+.purchase-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0;
+  padding: 19px;
+  border-radius: 11px;
+  background: #f1f5f9;
+}
+
+.purchase-total-row span {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.purchase-total-row strong {
+  color: #700020;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+/* SAVE PURCHASE */
+
+.purchase-save-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #700020;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.purchase-save-button:hover:not(:disabled) {
+  background: #500015;
+  transform: translateY(-1px);
+}
+
+.purchase-save-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .purchase-panel {
+    padding: 19px;
+  }
+
+  .purchase-product-grid,
+  .purchase-details-grid {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .purchases-page {
+    padding: 5px 0 20px;
+  }
+
+  .purchases-heading {
+    align-items: flex-start;
+  }
+
+  .purchases-heading h2 {
+    font-size: 23px;
+  }
+
+  .purchase-panel {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .purchase-details-grid,
+  .purchase-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .purchase-notes-field {
+    grid-column: span 1;
+  }
+
+  .purchase-section-heading h3 {
+    font-size: 16px;
+  }
+
+  .purchase-total-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .purchase-total-row strong {
+    font-size: 21px;
+  }
+}

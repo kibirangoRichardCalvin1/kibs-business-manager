@@ -1,0 +1,145 @@
+
+/* KIBS BUSINESS MANAGER - SHARED DESIGN SYSTEM */
+
+:root {
+  --kibs-maroon: #700020;
+  --kibs-maroon-dark: #500015;
+  --kibs-sky: #38bdf8;
+  --kibs-sky-dark: #0284c7;
+  --kibs-orange: #f97316;
+  --kibs-white: #ffffff;
+  --kibs-bg: #f4f7fb;
+  --kibs-text: #334155;
+  --kibs-muted: #64748b;
+  --kibs-border: #e2e8f0;
+  --kibs-green: #16a34a;
+  --kibs-red: #dc2626;
+}
+
+/* Module page defaults */
+.module-page {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  color: var(--kibs-text);
+  box-sizing: border-box;
+}
+
+/* Module headings */
+.module-page h1,
+.module-page h2,
+.module-title {
+  color: var(--kibs-maroon);
+  font-weight: 800;
+}
+
+/* Cards */
+.module-card {
+  background: var(--kibs-white);
+  border: 1px solid var(--kibs-border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Inputs */
+.module-page input,
+.module-page select,
+.module-page textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--kibs-border);
+  border-radius: 8px;
+  background: var(--kibs-white);
+  color: var(--kibs-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.module-page input:focus,
+.module-page select:focus,
+.module-page textarea:focus {
+  border-color: var(--kibs-sky-dark);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* Labels */
+.module-page label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: var(--kibs-text);
+}
+
+/* Buttons */
+.module-page button,
+.module-button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.module-primary-button {
+  background: var(--kibs-maroon);
+  color: white;
+}
+
+.module-primary-button:hover {
+  background: var(--kibs-maroon-dark);
+}
+
+.module-secondary-button {
+  background: var(--kibs-sky);
+  color: #082f49;
+}
+
+.module-danger-button {
+  background: var(--kibs-red);
+  color: white;
+}
+
+/* Tables */
+.module-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.module-page th {
+  background: #f1f5f9;
+  color: var(--kibs-maroon);
+  text-align: left;
+  font-weight: 800;
+}
+
+.module-page th,
+.module-page td {
+  padding: 13px;
+  border-bottom: 1px solid var(--kibs-border);
+}
+
+/* Responsive tables */
+.module-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+/* Responsive modules */
+@media (max-width: 750px) {
+  .module-card {
+    padding: 15px;
+  }
+
+  .module-page th,
+  .module-page td {
+    padding: 10px;
+  }
+}

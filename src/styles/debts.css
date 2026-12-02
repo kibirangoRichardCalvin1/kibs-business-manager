@@ -1,0 +1,334 @@
+
+/* ==========================================
+   KIBS BUSINESS MANAGER
+   DEBTS MODULE
+========================================== */
+
+.inventory-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 4px 30px;
+  box-sizing: border-box;
+  color: #334155;
+}
+
+/* HEADER */
+
+.inventory-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.inventory-heading h2 {
+  margin: 0 0 7px;
+  color: #700020;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.inventory-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* FEEDBACK MESSAGES */
+
+.inventory-message {
+  padding: 14px 17px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inventory-message.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+}
+
+.inventory-message.success {
+  background: #dcfce7;
+  color: #166534;
+  border-left: 4px solid #16a34a;
+}
+
+/* SUMMARY CARDS */
+
+.inventory-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.inventory-summary-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #38bdf8;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.inventory-summary-card:nth-child(2) {
+  border-top-color: #16a34a;
+}
+
+.inventory-summary-card:nth-child(3) {
+  border-top-color: #f97316;
+}
+
+.inventory-summary-card:nth-child(4) {
+  border-top-color: #700020;
+}
+
+.inventory-summary-card span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.inventory-summary-card strong {
+  display: block;
+  color: #700020;
+  font-size: 21px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* MAIN PANELS */
+
+.inventory-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045);
+}
+
+.inventory-panel h3 {
+  margin: 0 0 20px;
+  color: #700020;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* FORMS */
+
+.inventory-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.inventory-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* INPUTS AND SELECTS */
+
+.inventory-page input,
+.inventory-page select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inventory-page input:focus,
+.inventory-page select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.inventory-page input::placeholder {
+  color: #94a3b8;
+}
+
+/* READ ONLY BALANCE FIELD */
+
+.inventory-page input[readonly] {
+  background: #f1f5f9;
+  color: #700020;
+  font-weight: 800;
+  cursor: default;
+}
+
+/* ACTION BUTTONS */
+
+.inventory-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.inventory-actions button {
+  min-width: 190px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #700020;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.inventory-actions button:hover:not(:disabled) {
+  background: #500015;
+  transform: translateY(-1px);
+}
+
+.inventory-actions button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* TABLE HEADER AND SEARCH */
+
+.inventory-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.inventory-table-heading h3 {
+  margin: 0;
+}
+
+.inventory-page .inventory-search {
+  max-width: 320px;
+  height: 42px;
+}
+
+/* TABLES */
+
+.inventory-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+}
+
+.inventory-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.inventory-table thead {
+  background: #700020;
+}
+
+.inventory-table th {
+  padding: 15px 13px;
+  color: #ffffff;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.inventory-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.inventory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.inventory-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* EMPTY STATES */
+
+.inventory-empty {
+  padding: 25px !important;
+  text-align: center;
+  color: #94a3b8 !important;
+}
+
+/* LOADING */
+
+.inventory-loading {
+  padding: 40px;
+  text-align: center;
+  color: #700020;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+  .inventory-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .inventory-page {
+    padding: 5px 0 20px;
+  }
+
+  .inventory-heading h2 {
+    font-size: 23px;
+  }
+
+  .inventory-summary,
+  .inventory-form {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-panel {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .inventory-table-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .inventory-page .inventory-search {
+    max-width: 100%;
+  }
+
+  .inventory-actions button {
+    width: 100%;
+  }
+}

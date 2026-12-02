@@ -1,0 +1,239 @@
+
+/* =====================================
+   KIBS BUSINESS MANAGER - SETTINGS
+   Brand: Maroon | Orange | Sky Blue
+   ===================================== */
+
+.settings-page {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 12px 5px 35px;
+  color: #334155;
+}
+
+/* HEADER */
+.settings-heading {
+  background: linear-gradient(120deg, #700020, #500015);
+  border-left: 7px solid #f97316;
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 18px rgba(112, 0, 32, 0.15);
+}
+
+.settings-heading h2 {
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.settings-heading p {
+  color: #e2e8f0;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* PANELS */
+.settings-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 5px solid #f97316;
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 23px;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-panel:hover {
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+}
+
+.settings-panel h3 {
+  color: #700020;
+  font-size: 19px;
+  font-weight: 800;
+  padding-bottom: 13px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.settings-panel > p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FORM */
+.settings-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 22px;
+}
+
+.settings-form label {
+  display: block;
+  color: #700020;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.settings-form input,
+.settings-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.settings-form input:focus,
+.settings-form select:focus {
+  border-color: #f97316;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.13);
+}
+
+/* SAVE BUTTON */
+.settings-save-area {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+}
+
+.settings-save-button {
+  min-width: 170px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #f97316, #ea580c);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.2);
+  transition: all 0.2s ease;
+}
+
+.settings-save-button:hover {
+  background: #700020;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(112, 0, 32, 0.2);
+}
+
+.settings-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* FEEDBACK */
+.settings-message {
+  grid-column: 1 / -1;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.settings-message.success {
+  color: #166534;
+  background: #f0fdf4;
+  border-left: 5px solid #16a34a;
+}
+
+.settings-message.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-left: 5px solid #dc2626;
+}
+
+/* ACCOUNT */
+.settings-account-panel {
+  border-top-color: #38bdf8;
+}
+
+.settings-account-panel h3 {
+  color: #700020;
+}
+
+.settings-signout-button {
+  margin-top: 12px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 9px;
+  background: #700020;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-signout-button:hover {
+  background: #f97316;
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+.settings-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #f97316;
+  border-radius: 10px;
+}
+
+.settings-footer strong {
+  color: #700020;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.settings-footer span {
+  color: #0284c7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .settings-form {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-save-area,
+  .settings-message {
+    grid-column: 1;
+  }
+
+  .settings-panel {
+    padding: 18px;
+  }
+
+  .settings-heading {
+    padding: 21px;
+  }
+
+  .settings-heading h2 {
+    font-size: 23px;
+  }
+
+  .settings-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
