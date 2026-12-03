@@ -1,4 +1,5 @@
 
+import LandingPage from './LandingPage'
 import AdminDashboard from './AdminDashboard'
 import './styles/Shared.css'
 import Settings from './Settings'
@@ -192,6 +193,9 @@ function getDateRange(
 function App() {
   const [session, setSession] = useState<any>(null)
   const [checkingSession, setCheckingSession] = useState(true)
+
+  const [showAuth, setShowAuth] = useState(false)
+  const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup')
 
   const [isAdmin, setIsAdmin] = useState(false)
   const [checkingAdmin, setCheckingAdmin] = useState(true)
@@ -818,9 +822,32 @@ function App() {
     )
   }
 
-  // Login
+  // Public website and authentication
   if (!session) {
-    return <Auth onLogin={() => {}} />
+    if (!showAuth) {
+      return (
+        <LandingPage
+          onLogin={() => {
+            setAuthMode('login')
+            setShowAuth(true)
+          }}
+          onRegister={() => {
+            setAuthMode('signup')
+            setShowAuth(true)
+          }}
+        />
+      )
+    }
+
+    return (
+      <Auth
+        key={authMode}
+        initialMode={authMode}
+        onLogin={() => {
+          setShowAuth(false)
+        }}
+      />
+    )
   }
 
   // Loading administrator status
