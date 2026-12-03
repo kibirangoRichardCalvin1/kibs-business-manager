@@ -1,3 +1,4 @@
+
 import AdminDashboard from './AdminDashboard'
 import './styles/Shared.css'
 import Settings from './Settings'
@@ -21,7 +22,14 @@ type Business = {
   currency: string
 }
 
-type Period = 'today' | 'yesterday' | 'week' | 'month' | 'year' | 'all' | 'custom'
+type Period =
+  | 'today'
+  | 'yesterday'
+  | 'week'
+  | 'month'
+  | 'year'
+  | 'all'
+  | 'custom'
 
 type DateRange = {
   start: string | null
@@ -166,8 +174,9 @@ function getDateRange(
     }
   }
 
-  const duration =
-    Math.round((end.getTime() - start.getTime()) / 86400000)
+  const duration = Math.round(
+    (end.getTime() - start.getTime()) / 86400000
+  )
 
   const previousEnd = start
   const previousStart = addDays(previousEnd, -duration)
@@ -186,6 +195,7 @@ function App() {
 
   const [isAdmin, setIsAdmin] = useState(false)
   const [checkingAdmin, setCheckingAdmin] = useState(true)
+
   const [business, setBusiness] = useState<Business | null>(null)
   const [checkingBusiness, setCheckingBusiness] = useState(true)
   const [businessError, setBusinessError] = useState('')
@@ -232,48 +242,47 @@ function App() {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
     })
-// Check administrator access
-useEffect(() => {
-  let active = true
-
-  const checkAdmin = async () => {
-    if (!session?.user?.id) {
-      setIsAdmin(false)
-      setCheckingAdmin(false)
-      return
-    }
-
-    setCheckingAdmin(true)
-
-    const { data, error } = await supabase
-      .from('admin_users')
-      .select('user_id')
-      .eq('user_id', session.user.id)
-      .maybeSingle()
-
-    if (!active) return
-
-    if (error) {
-      console.error('Administrator check failed:', error)
-      setIsAdmin(false)
-    } else {
-      setIsAdmin(!!data)
-    }
-
-    setCheckingAdmin(false)
-  }
-
-  checkAdmin()
-
-  return () => {
-    active = false
-  }
-}, [session?.user?.id])
-
-
 
     return () => subscription.unsubscribe()
   }, [])
+
+  // Check administrator access
+  useEffect(() => {
+    let active = true
+
+    const checkAdmin = async () => {
+      if (!session?.user?.id) {
+        setIsAdmin(false)
+        setCheckingAdmin(false)
+        return
+      }
+
+      setCheckingAdmin(true)
+
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', session.user.id)
+        .maybeSingle()
+
+      if (!active) return
+
+      if (error) {
+        console.error('Administrator check failed:', error)
+        setIsAdmin(false)
+      } else {
+        setIsAdmin(!!data)
+      }
+
+      setCheckingAdmin(false)
+    }
+
+    checkAdmin()
+
+    return () => {
+      active = false
+    }
+  }, [session?.user?.id])
 
   // Load business
   useEffect(() => {
@@ -328,7 +337,6 @@ useEffect(() => {
       setStatsError('')
 
       try {
-        // Main period queries
         let salesQuery = supabase
           .from('sales')
           .select('id, total_amount, sale_date')
@@ -416,21 +424,18 @@ useEffect(() => {
         const products = productsResult.data || []
         const debts = debtsResult.data || []
 
-        // Revenue
         const salesTotal = sales.reduce(
           (sum, sale) =>
             sum + Number(sale.total_amount || 0),
           0
         )
 
-        // Operating expenses
         const expensesTotal = expenses.reduce(
           (sum, expense) =>
             sum + Number(expense.amount || 0),
           0
         )
 
-        // Purchases
         const purchasesTotal = purchases.reduce(
           (sum, purchase) =>
             sum + Number(purchase.total_amount || 0),
@@ -544,35 +549,35 @@ useEffect(() => {
         let oldExpenses = 0
 
         if (dateRange.previousStart && dateRange.previousEnd) {
-          const [
-            oldSalesResult,
-            oldExpensesResult,
-          ] = await Promise.all([
-            supabase
-              .from('sales')
-              .select('total_amount')
-              .eq('business_id', business.id)
-              .gte('sale_date', dateRange.previousStart)
-              .lt('sale_date', dateRange.previousEnd),
+          const [oldSalesResult, oldExpensesResult] =
+            await Promise.all([
+              supabase
+                .from('sales')
+                .select('total_amount')
+                .eq('business_id', business.id)
+                .gte('sale_date', dateRange.previousStart)
+                .lt('sale_date', dateRange.previousEnd),
 
-            supabase
-              .from('expenses')
-              .select('amount')
-              .eq('business_id', business.id)
-              .gte('expense_date', dateRange.previousStart)
-              .lt('expense_date', dateRange.previousEnd),
-          ])
+              supabase
+                .from('expenses')
+                .select('amount')
+                .eq('business_id', business.id)
+                .gte('expense_date', dateRange.previousStart)
+                .lt('expense_date', dateRange.previousEnd),
+            ])
 
           if (oldSalesResult.error) throw oldSalesResult.error
           if (oldExpensesResult.error) throw oldExpensesResult.error
 
           oldSales = (oldSalesResult.data || []).reduce(
-            (sum, item) => sum + Number(item.total_amount || 0),
+            (sum, item) =>
+              sum + Number(item.total_amount || 0),
             0
           )
 
           oldExpenses = (oldExpensesResult.data || []).reduce(
-            (sum, item) => sum + Number(item.amount || 0),
+            (sum, item) =>
+              sum + Number(item.amount || 0),
             0
           )
         }
@@ -606,22 +611,25 @@ useEffect(() => {
           .sort((a, b) => b.amount - a.amount)
 
         // Recent transactions
-        const recentSales: RecentTransaction[] = sales.slice(0, 8).map(
-          (sale) => ({
+        const recentSales: RecentTransaction[] = sales
+          .slice(0, 8)
+          .map((sale) => ({
             id: sale.id,
             type: 'Sale',
             title: 'Sales transaction',
             amount: Number(sale.total_amount || 0),
             date: sale.sale_date,
-          })
-        )
+          }))
 
         const recentExpenses: RecentTransaction[] = expenses
           .slice(0, 8)
           .map((expense) => ({
             id: expense.id,
             type: 'Expense',
-            title: expense.description || expense.category || 'Business expense',
+            title:
+              expense.description ||
+              expense.category ||
+              'Business expense',
             amount: Number(expense.amount || 0),
             date: expense.expense_date,
           }))
@@ -654,7 +662,9 @@ useEffect(() => {
         if (productIds.length > 0) {
           const { data, error } = await supabase
             .from('stock_movements')
-            .select('id, product_id, movement_type, quantity, notes, movement_date')
+            .select(
+              'id, product_id, movement_type, quantity, notes, movement_date'
+            )
             .in('product_id', productIds)
             .order('movement_date', { ascending: false })
             .limit(10)
@@ -813,66 +823,66 @@ useEffect(() => {
     return <Auth onLogin={() => {}} />
   }
 
- // Loading administrator status
-if (checkingAdmin) {
-  return (
-    <div className="loading-screen">
-      Checking account permissions...
-    </div>
-  )
-}
+  // Loading administrator status
+  if (checkingAdmin) {
+    return (
+      <div className="loading-screen">
+        Checking account permissions...
+      </div>
+    )
+  }
 
-// Administrator dashboard
-if (isAdmin) {
-  return <AdminDashboard />
-}
+  // Administrator dashboard
+  if (isAdmin) {
+    return <AdminDashboard />
+  }
 
-// Loading business
-if (checkingBusiness) {
-  return (
-    <div className="loading-screen">
-      Loading your business...
-    </div>
-  )
-}
+  // Loading business
+  if (checkingBusiness) {
+    return (
+      <div className="loading-screen">
+        Loading your business...
+      </div>
+    )
+  }
 
-// Business error
-if (businessError) {
-  return (
-    <div className="loading-screen">
-      <p>Could not load your business: {businessError}</p>
-      <button onClick={() => window.location.reload()}>
-        Try Again
-      </button>
-    </div>
-  )
-}
+  // Business error
+  if (businessError) {
+    return (
+      <div className="loading-screen">
+        <p>Could not load your business: {businessError}</p>
+        <button onClick={() => window.location.reload()}>
+          Try Again
+        </button>
+      </div>
+    )
+  }
 
-// Business setup
-if (!business) {
-  return (
-    <BusinessSetup
-      onComplete={async () => {
-        setCheckingBusiness(true)
+  // Business setup
+  if (!business) {
+    return (
+      <BusinessSetup
+        onComplete={async () => {
+          setCheckingBusiness(true)
 
-        const { data, error } = await supabase
-          .from('businesses')
-          .select('id, name, business_type, currency')
-          .eq('owner_id', session.user.id)
-          .limit(1)
-          .maybeSingle()
+          const { data, error } = await supabase
+            .from('businesses')
+            .select('id, name, business_type, currency')
+            .eq('owner_id', session.user.id)
+            .limit(1)
+            .maybeSingle()
 
-        if (error) {
-          setBusinessError(error.message)
-        } else {
-          setBusiness(data)
-        }
+          if (error) {
+            setBusinessError(error.message)
+          } else {
+            setBusiness(data)
+          }
 
-        setCheckingBusiness(false)
-      }}
-    />
-  )
-}
+          setCheckingBusiness(false)
+        }}
+      />
+    )
+  }
 
   const menuItems =
     businessModules[business.business_type] || businessModules.Other
@@ -908,16 +918,16 @@ if (!business) {
   return (
     <div className="app">
       <aside className="sidebar">
-       <div className="sidebar-brand">
-  <img
-   src={`${import.meta.env.BASE_URL}kibs-business-manager.png`}
-    alt="Kibs Business Manager"
-    className="sidebar-logo"
-  />
-  <h2>KIBS</h2>
-  <p className="brand-subtitle">Business Manager</p>
-  <small>Manage • Grow • Succeed</small>
-</div>
+        <div className="sidebar-brand">
+          <img
+            src={`${import.meta.env.BASE_URL}kibs-business-manager.png`}
+            alt="Kibs Business Manager"
+            className="sidebar-logo"
+          />
+          <h2>KIBS</h2>
+          <p className="brand-subtitle">Business Manager</p>
+          <small>Manage • Grow • Succeed</small>
+        </div>
 
         <nav>
           {menuItems.map((item) => (
@@ -941,14 +951,14 @@ if (!business) {
           <div className="business-header">
             <span>CURRENT BUSINESS</span>
             <h1>{business.name}</h1>
-            <p>{business.business_type} | {activePage}</p>
+            <p>
+              {business.business_type} | {activePage}
+            </p>
           </div>
         </header>
 
         {activePage === 'Dashboard' && (
           <div className="dashboard-container">
-
-            {/* DASHBOARD TITLE AND CONTROLS */}
             <section className="dashboard-heading">
               <div>
                 <h2>Business Overview</h2>
@@ -982,7 +992,6 @@ if (!business) {
               </div>
             </section>
 
-            {/* DATE FILTERS */}
             <section className="dashboard-filter">
               <label htmlFor="period-filter">Reporting period</label>
 
@@ -1034,7 +1043,6 @@ if (!business) {
               </p>
             )}
 
-            {/* FINANCIAL OVERVIEW */}
             <section className="dashboard-section">
               <h2>Financial Overview</h2>
 
@@ -1043,14 +1051,20 @@ if (!business) {
                   <h3>Revenue</h3>
                   <p>{formatMoney(dashboardStats.sales)}</p>
                   <small>
-                    Previous period: {formatMoney(previousSales)}
-                    {' '}({percentageChange(dashboardStats.sales, previousSales)})
+                    Previous period: {formatMoney(previousSales)} (
+                    {percentageChange(
+                      dashboardStats.sales,
+                      previousSales
+                    )}
+                    )
                   </small>
                 </div>
 
                 <div className="stat-card">
                   <h3>Cost of Goods Sold</h3>
-                  <p>{formatMoney(dashboardStats.costOfGoodsSold)}</p>
+                  <p>
+                    {formatMoney(dashboardStats.costOfGoodsSold)}
+                  </p>
                 </div>
 
                 <div className="stat-card">
@@ -1062,14 +1076,20 @@ if (!business) {
                   <h3>Operating Expenses</h3>
                   <p>{formatMoney(dashboardStats.expenses)}</p>
                   <small>
-                    Previous period: {formatMoney(previousExpenses)}
-                    {' '}({percentageChange(dashboardStats.expenses, previousExpenses)})
+                    Previous period: {formatMoney(previousExpenses)} (
+                    {percentageChange(
+                      dashboardStats.expenses,
+                      previousExpenses
+                    )}
+                    )
                   </small>
                 </div>
 
                 <div className="stat-card">
                   <h3>Net Operating Profit</h3>
-                  <p>{formatMoney(dashboardStats.netOperatingProfit)}</p>
+                  <p>
+                    {formatMoney(dashboardStats.netOperatingProfit)}
+                  </p>
                 </div>
 
                 <div className="stat-card">
@@ -1079,7 +1099,6 @@ if (!business) {
               </div>
             </section>
 
-            {/* SALES PERFORMANCE */}
             <section className="dashboard-section">
               <h2>Sales Performance</h2>
 
@@ -1088,7 +1107,10 @@ if (!business) {
               ) : (
                 <div className="sales-chart">
                   {salesTrend.map((item) => (
-                    <div className="sales-chart-column" key={item.date}>
+                    <div
+                      className="sales-chart-column"
+                      key={item.date}
+                    >
                       <div className="sales-chart-value">
                         {item.amount.toLocaleString()}
                       </div>
@@ -1119,7 +1141,6 @@ if (!business) {
               )}
             </section>
 
-            {/* EXPENSE ANALYSIS */}
             <section className="dashboard-section">
               <h2>Expense Analysis</h2>
 
@@ -1141,7 +1162,9 @@ if (!business) {
                         <div
                           className="expense-category-bar"
                           style={{
-                            width: `${(item.amount / maximumExpense) * 100}%`,
+                            width: `${
+                              (item.amount / maximumExpense) * 100
+                            }%`,
                           }}
                         />
                       </div>
@@ -1151,7 +1174,6 @@ if (!business) {
               )}
             </section>
 
-            {/* INVENTORY OVERVIEW */}
             <section className="dashboard-section">
               <h2>Inventory Health</h2>
 
@@ -1178,7 +1200,6 @@ if (!business) {
               </div>
             </section>
 
-            {/* DEBT OVERVIEW */}
             <section className="dashboard-section">
               <h2>Debt Management</h2>
 
@@ -1195,7 +1216,6 @@ if (!business) {
               </div>
             </section>
 
-            {/* BUSINESS ALERTS */}
             <section className="dashboard-section">
               <h2>Business Alerts</h2>
 
@@ -1204,9 +1224,12 @@ if (!business) {
                   <div className="dashboard-alert danger">
                     <strong>Out of stock</strong>
                     <p>
-                      {dashboardStats.outOfStock} products have no available stock.
+                      {dashboardStats.outOfStock} products have no
+                      available stock.
                     </p>
-                    <button onClick={() => setActivePage('Inventory')}>
+                    <button
+                      onClick={() => setActivePage('Inventory')}
+                    >
                       View Inventory
                     </button>
                   </div>
@@ -1216,10 +1239,12 @@ if (!business) {
                   <div className="dashboard-alert warning">
                     <strong>Low stock warning</strong>
                     <p>
-                      {dashboardStats.lowStock} products are at or below the
-                      low-stock threshold.
+                      {dashboardStats.lowStock} products are at or
+                      below the low-stock threshold.
                     </p>
-                    <button onClick={() => setActivePage('Inventory')}>
+                    <button
+                      onClick={() => setActivePage('Inventory')}
+                    >
                       Check Stock
                     </button>
                   </div>
@@ -1229,7 +1254,8 @@ if (!business) {
                   <div className="dashboard-alert warning">
                     <strong>Overdue customer debts</strong>
                     <p>
-                      {formatMoney(dashboardStats.overdueDebts)} is overdue.
+                      {formatMoney(dashboardStats.overdueDebts)} is
+                      overdue.
                     </p>
                     <button onClick={() => setActivePage('Debts')}>
                       Review Debts
@@ -1245,7 +1271,6 @@ if (!business) {
               </div>
             </section>
 
-            {/* STOCK MOVEMENTS */}
             <section className="dashboard-section">
               <h2>Recent Stock Movements</h2>
 
@@ -1280,7 +1305,6 @@ if (!business) {
               )}
             </section>
 
-            {/* QUICK ACTIONS */}
             <section className="dashboard-section">
               <div className="dashboard-section-header">
                 <h2>Quick Actions</h2>
@@ -1290,7 +1314,9 @@ if (!business) {
                   onClick={refreshDashboard}
                   disabled={statsLoading}
                 >
-                  {statsLoading ? 'Refreshing...' : '↻ Refresh Dashboard'}
+                  {statsLoading
+                    ? 'Refreshing...'
+                    : '↻ Refresh Dashboard'}
                 </button>
               </div>
 
@@ -1307,7 +1333,6 @@ if (!business) {
               </div>
             </section>
 
-            {/* RECENT TRANSACTIONS */}
             <section className="dashboard-section">
               <h2>Recent Transactions</h2>
 
@@ -1330,7 +1355,9 @@ if (!business) {
                         </small>
                       </div>
 
-                      <strong>{formatMoney(transaction.amount)}</strong>
+                      <strong>
+                        {formatMoney(transaction.amount)}
+                      </strong>
                     </div>
                   ))}
                 </div>
@@ -1349,7 +1376,6 @@ if (!business) {
                 </button>
               )}
             </section>
-
           </div>
         )}
 
@@ -1405,28 +1431,31 @@ if (!business) {
         )}
 
         {/* SETTINGS */}
-{activePage === 'Settings' && (
-  <Settings
-    businessId={business.id}
-    businessName={business.name}
-    businessType={business.business_type}
-    currency={business.currency}
-    onBusinessUpdated={async () => {
-      const { data, error } = await supabase
-        .from('businesses')
-        .select('id, name, business_type, currency')
-        .eq('id', business.id)
-        .single()
+        {activePage === 'Settings' && (
+          <Settings
+            businessId={business.id}
+            businessName={business.name}
+            businessType={business.business_type}
+            currency={business.currency}
+            onBusinessUpdated={async () => {
+              const { data, error } = await supabase
+                .from('businesses')
+                .select('id, name, business_type, currency')
+                .eq('id', business.id)
+                .single()
 
-      if (error) {
-        console.error('Could not refresh business:', error)
-        return
-      }
+              if (error) {
+                console.error(
+                  'Could not refresh business:',
+                  error
+                )
+                return
+              }
 
-      setBusiness(data)
-    }}
-  />
-)}
+              setBusiness(data)
+            }}
+          />
+        )}
 
         {/* OTHER BUSINESS MODULES */}
         {activePage !== 'Dashboard' &&
@@ -1435,8 +1464,8 @@ if (!business) {
           activePage !== 'Purchases' &&
           activePage !== 'Expenses' &&
           activePage !== 'Debts' &&
-          activePage !== 'Reports' && 
-         activePage !== 'Settings' && (
+          activePage !== 'Reports' &&
+          activePage !== 'Settings' && (
             <section className="welcome-card">
               <h2>{activePage}</h2>
               <p>
