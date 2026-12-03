@@ -1,3 +1,4 @@
+import AdminDashboard from './AdminDashboard'
 import './styles/Shared.css'
 import Settings from './Settings'
 import { useEffect, useState } from 'react'
@@ -183,6 +184,8 @@ function App() {
   const [session, setSession] = useState<any>(null)
   const [checkingSession, setCheckingSession] = useState(true)
 
+  const [isAdmin, setIsAdmin] = useState(false)
+  const [checkingAdmin, setCheckingAdmin] = useState(true)
   const [business, setBusiness] = useState<Business | null>(null)
   const [checkingBusiness, setCheckingBusiness] = useState(true)
   const [businessError, setBusinessError] = useState('')
@@ -229,6 +232,45 @@ function App() {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
     })
+// Check administrator access
+useEffect(() => {
+  let active = true
+
+  const checkAdmin = async () => {
+    if (!session?.user?.id) {
+      setIsAdmin(false)
+      setCheckingAdmin(false)
+      return
+    }
+
+    setCheckingAdmin(true)
+
+    const { data, error } = await supabase
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', session.user.id)
+      .maybeSingle()
+
+    if (!active) return
+
+    if (error) {
+      console.error('Administrator check failed:', error)
+      setIsAdmin(false)
+    } else {
+      setIsAdmin(!!data)
+    }
+
+    setCheckingAdmin(false)
+  }
+
+  checkAdmin()
+
+  return () => {
+    active = false
+  }
+}, [session?.user?.id])
+
+
 
     return () => subscription.unsubscribe()
   }, [])
@@ -771,52 +813,66 @@ function App() {
     return <Auth onLogin={() => {}} />
   }
 
-  // Loading business
-  if (checkingBusiness) {
-    return (
-      <div className="loading-screen">
-        Loading your business...
-      </div>
-    )
-  }
+ // Loading administrator status
+if (checkingAdmin) {
+  return (
+    <div className="loading-screen">
+      Checking account permissions...
+    </div>
+  )
+}
 
-  // Business error
-  if (businessError) {
-    return (
-      <div className="loading-screen">
-        <p>Could not load your business: {businessError}</p>
-        <button onClick={() => window.location.reload()}>
-          Try Again
-        </button>
-      </div>
-    )
-  }
+// Administrator dashboard
+if (isAdmin) {
+  return <AdminDashboard />
+}
 
-  // Business setup
-  if (!business) {
-    return (
-      <BusinessSetup
-        onComplete={async () => {
-          setCheckingBusiness(true)
+// Loading business
+if (checkingBusiness) {
+  return (
+    <div className="loading-screen">
+      Loading your business...
+    </div>
+  )
+}
 
-          const { data, error } = await supabase
-            .from('businesses')
-            .select('id, name, business_type, currency')
-            .eq('owner_id', session.user.id)
-            .limit(1)
-            .maybeSingle()
+// Business error
+if (businessError) {
+  return (
+    <div className="loading-screen">
+      <p>Could not load your business: {businessError}</p>
+      <button onClick={() => window.location.reload()}>
+        Try Again
+      </button>
+    </div>
+  )
+}
 
-          if (error) {
-            setBusinessError(error.message)
-          } else {
-            setBusiness(data)
-          }
+// Business setup
+if (!business) {
+  return (
+    <BusinessSetup
+      onComplete={async () => {
+        setCheckingBusiness(true)
 
-          setCheckingBusiness(false)
-        }}
-      />
-    )
-  }
+        const { data, error } = await supabase
+          .from('businesses')
+          .select('id, name, business_type, currency')
+          .eq('owner_id', session.user.id)
+          .limit(1)
+          .maybeSingle()
+
+        if (error) {
+          setBusinessError(error.message)
+        } else {
+          setBusiness(data)
+        }
+
+        setCheckingBusiness(false)
+      }}
+    />
+  )
+}
 
   const menuItems =
     businessModules[business.business_type] || businessModules.Other
@@ -854,7 +910,7 @@ function App() {
       <aside className="sidebar">
        <div className="sidebar-brand">
   <img
-    src="/kibs-business-manager.png"
+   src={`${import.meta.env.BASE_URL}kibs-business-manager.png`}
     alt="Kibs Business Manager"
     className="sidebar-logo"
   />
