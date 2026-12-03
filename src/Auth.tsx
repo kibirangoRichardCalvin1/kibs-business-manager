@@ -5,10 +5,10 @@ import './styles/Auth.css'
 
 type AuthProps = {
   onLogin: () => void
+  initialMode?: 'login' | 'signup'
 }
-
-function Auth({ onLogin }: AuthProps) {
-  const [mode, setMode] = useState<'login' | 'signup'>('signup')
+function Auth({ onLogin, initialMode = 'signup' }: AuthProps) {
+  const [mode, setMode] = useState<'login' | 'signup'>(initialMode)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -62,7 +62,7 @@ function Auth({ onLogin }: AuthProps) {
       <div className="auth-card">
         <div className="auth-brand">
           <img
-            src="/kibs-business-manager.png"
+          src={`${import.meta.env.BASE_URL}kibs-business-manager.png`}  
             alt="Kibs Business Manager Logo"
             style={{
               width: '110px',
